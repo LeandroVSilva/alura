@@ -6,8 +6,9 @@ import { AuthLayout } from '../../components/templates/AuthLayout'
 
 export function LoginPage() {
   // TODO: integrar com a API de autenticação
+  // Logs no personal data (email, password) until the API exists.
   function handleLogin(data: LoginFormData) {
-    console.info('login', { email: data.email, remember: data.remember })
+    console.info('login', { remember: data.remember })
   }
 
   // TODO: integrar com o OAuth do provedor

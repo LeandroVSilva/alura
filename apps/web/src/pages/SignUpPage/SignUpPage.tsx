@@ -6,8 +6,9 @@ import { AuthLayout } from '../../components/templates/AuthLayout'
 
 export function SignUpPage() {
   // TODO: integrar com a API de cadastro
+  // Logs no personal data (name, email, password) until the API exists.
   function handleSignUp(data: SignUpFormData) {
-    console.info('sign up', { name: data.name, email: data.email, remember: data.remember })
+    console.info('sign up', { remember: data.remember })
   }
 
   // TODO: integrar com o OAuth do provedor

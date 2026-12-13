@@ -30,6 +30,15 @@ function formatViolations(violations: Awaited<ReturnType<AxeBuilder['analyze']>>
 /** Every element the user can Tab to, in DOM order. */
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
 
+/** Outer HTML (trimmed) of the focusable elements that are rendered, so Tab can reach them. */
+function visibleFocusables(page: Page) {
+  return page.$$eval(FOCUSABLE, (els) =>
+    els
+      .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
+      .map((el) => el.outerHTML.slice(0, 80)),
+  )
+}
+
 for (const { path, heading } of pages) {
   test.describe(`${path}`, () => {
     test.beforeEach(async ({ page }) => {
@@ -47,28 +56,33 @@ for (const { path, heading } of pages) {
 
     test('placeholder text meets 4.5:1 contrast against its input (1.4.3)', async ({ page }) => {
       const failures = await page.$$eval('input[placeholder]', (inputs) => {
-        type RGBA = [number, number, number, number]
-        const parse = (color: string): RGBA => {
-          const [r, g, b, a = 1] = color.match(/[\d.]+/g)!.map(Number)
-          return [r, g, b, a]
+        type RGB = [number, number, number]
+        // Let the browser resolve any CSS color (rgb, oklab, color-mix, alpha...)
+        // by painting the layers on a 1x1 canvas and reading the composited pixel.
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = 1
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })!
+        const paint = (...layers: string[]): RGB => {
+          ctx.clearRect(0, 0, 1, 1)
+          for (const color of layers) {
+            ctx.fillStyle = color
+            ctx.fillRect(0, 0, 1, 1)
+          }
+          const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+          return [r, g, b]
         }
-        const over = ([r, g, b, a]: RGBA, [br, bg, bb]: RGBA): RGBA => [
-          r * a + br * (1 - a),
-          g * a + bg * (1 - a),
-          b * a + bb * (1 - a),
-          1,
-        ]
-        const luminance = ([r, g, b]: RGBA) => {
+        const luminance = ([r, g, b]: RGB) => {
           const lin = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
           return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
         }
-        const ratio = (a: RGBA, b: RGBA) => {
+        const ratio = (a: RGB, b: RGB) => {
           const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
           return (hi + 0.05) / (lo + 0.05)
         }
         return inputs.flatMap((input) => {
-          const background = parse(getComputedStyle(input).backgroundColor)
-          const placeholder = over(parse(getComputedStyle(input, '::placeholder').color), background)
+          const backgroundColor = getComputedStyle(input).backgroundColor
+          const background = paint(backgroundColor)
+          const placeholder = paint(backgroundColor, getComputedStyle(input, '::placeholder').color)
           const value = ratio(placeholder, background)
           return value < 4.5 ? [`${input.getAttribute('name')}: ${value.toFixed(2)}:1`] : []
         })
@@ -114,11 +128,7 @@ for (const { path, heading } of pages) {
     })
 
     test('reaches every interactive element with Tab, in a logical order (2.1.1, 2.4.3)', async ({ page }) => {
-      const expected = await page.$$eval(FOCUSABLE, (els) =>
-        els
-          .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
-          .map((el) => el.outerHTML.slice(0, 80)),
-      )
+      const expected = await visibleFocusables(page)
 
       const reached: string[] = []
       for (let i = 0; i < expected.length; i++) {
@@ -130,7 +140,7 @@ for (const { path, heading } of pages) {
     })
 
     test('shows a visible focus indicator on every element reached by keyboard (2.4.7)', async ({ page }) => {
-      const count = await page.locator(FOCUSABLE).count()
+      const count = (await visibleFocusables(page)).length
       const missing: string[] = []
 
       for (let i = 0; i < count; i++) {
@@ -154,7 +164,7 @@ for (const { path, heading } of pages) {
     })
 
     test('does not hide the focused element behind other content (2.4.11)', async ({ page }) => {
-      const count = await page.locator(FOCUSABLE).count()
+      const count = (await visibleFocusables(page)).length
       const obscured: string[] = []
 
       for (let i = 0; i < count; i++) {
@@ -207,7 +217,11 @@ test('every internal link leads to an existing page (2.4.4, 3.2.3)', async ({ pa
         continue
       }
       await page.goto(href)
-      const hasHeading = await page.getByRole('heading', { level: 1 }).count()
+      // The SPA renders after the load event: wait for the h1 instead of counting at once.
+      const hasHeading = await page
+        .getByRole('heading', { level: 1 })
+        .waitFor({ state: 'visible', timeout: 5_000 })
+        .then(() => true, () => false)
       if (!hasHeading) broken.push(`${path} → ${href}`)
       await open(page, path, heading)
     }
