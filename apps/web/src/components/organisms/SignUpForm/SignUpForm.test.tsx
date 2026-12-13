@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { SignUpForm } from './SignUpForm'
 
 describe('SignUpForm', () => {
@@ -19,5 +20,11 @@ describe('SignUpForm', () => {
       password: 'segredo',
       remember: true,
     })
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<SignUpForm onSubmit={vi.fn()} />)
+
+    await expectNoA11yViolations(container)
   })
 })

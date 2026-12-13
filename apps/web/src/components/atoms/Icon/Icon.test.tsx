@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { Icon } from './Icon'
 
 describe('Icon', () => {
@@ -15,5 +16,11 @@ describe('Icon', () => {
     const { container } = render(<Icon name="login" />)
 
     expect(container.querySelector('svg')).toHaveAttribute('fill', 'currentColor')
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<Icon name="arrow-right" />)
+
+    await expectNoA11yViolations(container)
   })
 })

@@ -16,23 +16,26 @@ export function SignUpPage() {
   }
 
   return (
-    <AuthLayout
-      bannerSrc="/banner-cadastro.png"
-      bannerAlt="Pessoa desenvolvedora de perfil olhando para o computador, cercada por telas holográficas"
-      title="Cadastro"
-      subtitle="Olá! Preencha seus dados."
-      footer={
-        <AuthPrompt
-          layout="inline"
-          question="Já tem conta?"
-          linkText="Faça seu login!"
-          to="/login"
-          icon={<Icon name="login" />}
-        />
-      }
-    >
-      <SignUpForm onSubmit={handleSignUp} />
-      <SocialLogin onProviderClick={handleSocialLogin} />
-    </AuthLayout>
+    <>
+      <title>Cadastro | Code Connect</title>
+      <AuthLayout
+        bannerSrc="/banner-cadastro.png"
+        bannerAlt="Pessoa desenvolvedora de perfil olhando para o computador, cercada por telas holográficas"
+        title="Cadastro"
+        subtitle="Olá! Preencha seus dados."
+        footer={
+          <AuthPrompt
+            layout="inline"
+            question="Já tem conta?"
+            linkText="Faça seu login!"
+            to="/login"
+            icon={<Icon name="login" />}
+          />
+        }
+      >
+        <SignUpForm onSubmit={handleSignUp} />
+        <SocialLogin onProviderClick={handleSocialLogin} />
+      </AuthLayout>
+    </>
   )
 }

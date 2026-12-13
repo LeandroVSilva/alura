@@ -16,22 +16,25 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout
-      bannerSrc="/banner-login.png"
-      bannerAlt="Pessoa desenvolvedora sorrindo em frente ao computador"
-      title="Login"
-      subtitle="Boas-vindas! Faça seu login."
-      footer={
-        <AuthPrompt
-          question="Ainda não tem conta?"
-          linkText="Crie seu cadastro!"
-          to="/cadastro"
-          icon={<Icon name="clipboard" />}
-        />
-      }
-    >
-      <LoginForm onSubmit={handleLogin} />
-      <SocialLogin onProviderClick={handleSocialLogin} />
-    </AuthLayout>
+    <>
+      <title>Login | Code Connect</title>
+      <AuthLayout
+        bannerSrc="/banner-login.png"
+        bannerAlt="Pessoa desenvolvedora sorrindo em frente ao computador"
+        title="Login"
+        subtitle="Boas-vindas! Faça seu login."
+        footer={
+          <AuthPrompt
+            question="Ainda não tem conta?"
+            linkText="Crie seu cadastro!"
+            to="/cadastro"
+            icon={<Icon name="clipboard" />}
+          />
+        }
+      >
+        <LoginForm onSubmit={handleLogin} />
+        <SocialLogin onProviderClick={handleSocialLogin} />
+      </AuthLayout>
+    </>
   )
 }

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { CheckboxField } from './CheckboxField'
 
 describe('CheckboxField', () => {
@@ -9,5 +10,11 @@ describe('CheckboxField', () => {
     await userEvent.click(screen.getByText('Lembrar-me'))
 
     expect(screen.getByRole('checkbox', { name: 'Lembrar-me' })).toBeChecked()
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<CheckboxField label="Lembrar-me" />)
+
+    await expectNoA11yViolations(container)
   })
 })

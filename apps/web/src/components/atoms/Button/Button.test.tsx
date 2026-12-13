@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { Button } from './Button'
 
 describe('Button', () => {
@@ -16,5 +17,11 @@ describe('Button', () => {
     render(<Button icon={<span data-testid="icon" />}>Login</Button>)
 
     expect(screen.getByRole('button', { name: 'Login' })).toContainElement(screen.getByTestId('icon'))
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<Button icon={<span aria-hidden="true">→</span>}>Publicar</Button>)
+
+    await expectNoA11yViolations(container)
   })
 })

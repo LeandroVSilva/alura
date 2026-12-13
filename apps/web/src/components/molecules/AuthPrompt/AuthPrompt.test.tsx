@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import { renderWithRouter } from '../../../test/utils'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { AuthPrompt } from './AuthPrompt'
 
 describe('AuthPrompt', () => {
@@ -16,5 +17,11 @@ describe('AuthPrompt', () => {
     const question = screen.getByText('Já tem conta?')
     expect(question.parentElement).toHaveClass('sm:flex-row')
     expect(screen.getByRole('link', { name: 'Faça seu login!' })).toHaveAttribute('href', '/login')
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = renderWithRouter(<AuthPrompt question="Ainda não tem conta?" linkText="Crie seu cadastro!" to="/cadastro" />)
+
+    await expectNoA11yViolations(container)
   })
 })
