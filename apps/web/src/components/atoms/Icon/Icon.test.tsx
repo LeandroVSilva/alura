@@ -10,4 +10,10 @@ describe('Icon', () => {
     expect(svg).toHaveAttribute('aria-hidden', 'true')
     expect(svg?.querySelector('path')).toHaveAttribute('d', 'M5 12h14M13 6l6 6-6 6')
   })
+
+  it('renders filled icons with currentColor', () => {
+    const { container } = render(<Icon name="login" />)
+
+    expect(container.querySelector('svg')).toHaveAttribute('fill', 'currentColor')
+  })
 })
