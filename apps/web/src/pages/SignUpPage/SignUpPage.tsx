@@ -19,9 +19,15 @@ export function SignUpPage() {
   return (
     <>
       <title>Cadastro | Code Connect</title>
+      <meta
+        name="description"
+        content="Crie sua conta na Code Connect e comece a compartilhar seus projetos com a comunidade dev."
+      />
       <AuthLayout
-        bannerSrc="/banner-cadastro.png"
+        bannerSrc="/banner-cadastro.webp"
         bannerAlt="Pessoa desenvolvedora de perfil olhando para o computador, cercada por telas holográficas"
+        bannerWidth={407}
+        bannerHeight={675}
         title="Cadastro"
         subtitle="Olá! Preencha seus dados."
         footer={

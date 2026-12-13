@@ -17,7 +17,7 @@ export function SocialLoginButton({ iconSrc, label, className = '', type = 'butt
       className={`flex cursor-pointer flex-col items-center gap-1 rounded p-1 text-xs text-offwhite hover:text-verde-destaque focus-visible:outline-2 focus-visible:outline-verde-destaque ${className}`}
       {...props}
     >
-      <img src={iconSrc} alt="" className="size-8 object-cover object-top" />
+      <img src={iconSrc} alt="" width={32} height={32} className="size-8 object-cover object-top" />
       {label}
     </button>
   )

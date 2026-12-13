@@ -80,6 +80,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource/prompt':
+        specifier: ^5.3.1
+        version: 5.3.1
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -215,6 +218,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/prompt@5.3.1':
+    resolution: {integrity: sha512-vPbjkYuCyFJi9yJx4O8YHcFn1PDi1rkmzE2G9ROAN9cMdlozXBntA6Mc7E8yM7PnRe12PL/Skael7LQUNr4Oqw==}
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -2672,6 +2678,8 @@ snapshots:
   '@exodus/bytes@1.16.0(@noble/hashes@1.8.2)':
     optionalDependencies:
       '@noble/hashes': 1.8.2
+
+  '@fontsource/prompt@5.3.1': {}
 
   '@inquirer/ansi@2.1.2': {}
 

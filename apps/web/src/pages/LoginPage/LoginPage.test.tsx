@@ -13,6 +13,13 @@ describe('LoginPage', () => {
     expect(screen.getByRole('link', { name: 'Crie seu cadastro!' })).toHaveAttribute('href', '/cadastro')
   })
 
+  it('describes the page for search engines', () => {
+    renderWithRouter(<LoginPage />)
+
+    // <meta> has no accessible role, so a direct DOM query is the only way to reach it
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Code Connect'))
+  })
+
   it('does not log personal data on submit', async () => {
     const info = vi.spyOn(console, 'info').mockImplementation(() => {})
     renderWithRouter(<LoginPage />)
