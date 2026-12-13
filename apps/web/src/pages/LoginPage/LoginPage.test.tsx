@@ -16,6 +16,7 @@ describe('LoginPage', () => {
   it('describes the page for search engines', () => {
     renderWithRouter(<LoginPage />)
 
+    // <meta> has no accessible role, so a direct DOM query is the only way to reach it
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Code Connect'))
   })
 
