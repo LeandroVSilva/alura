@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { FormField } from './FormField'
 
 describe('FormField', () => {
@@ -11,5 +12,11 @@ describe('FormField', () => {
 
     expect(input).toHaveAttribute('type', 'password')
     expect(input).toHaveValue('segredo')
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<FormField label="Senha" type="password" />)
+
+    await expectNoA11yViolations(container)
   })
 })

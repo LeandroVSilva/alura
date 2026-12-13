@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { AuthLayout } from './AuthLayout'
 
 describe('AuthLayout', () => {
@@ -20,5 +21,13 @@ describe('AuthLayout', () => {
     expect(screen.getByText('Olá! Preencha seus dados.')).toBeInTheDocument()
     expect(screen.getByText('formulário')).toBeInTheDocument()
     expect(screen.getByText('rodapé')).toBeInTheDocument()
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<AuthLayout bannerSrc="/banner.png" bannerAlt="Banner" title="Cadastro" subtitle="Olá! Preencha seus dados.">
+        <p>formulário</p>
+      </AuthLayout>)
+
+    await expectNoA11yViolations(container)
   })
 })

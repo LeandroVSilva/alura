@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithRouter } from '../../../test/utils'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { LoginForm } from './LoginForm'
 
 describe('LoginForm', () => {
@@ -20,5 +21,11 @@ describe('LoginForm', () => {
     renderWithRouter(<LoginForm onSubmit={vi.fn()} />)
 
     expect(screen.getByRole('link', { name: 'Esqueci a senha' })).toHaveAttribute('href', '/esqueci-a-senha')
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = renderWithRouter(<LoginForm onSubmit={vi.fn()} />)
+
+    await expectNoA11yViolations(container)
   })
 })

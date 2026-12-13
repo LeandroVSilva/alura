@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { expectNoA11yViolations } from '../../../test/a11y'
 import { Checkbox } from './Checkbox'
 
 describe('Checkbox', () => {
@@ -12,5 +13,11 @@ describe('Checkbox', () => {
 
     expect(checkbox).toBeChecked()
     expect(onChange).toHaveBeenCalledOnce()
+  })
+
+  it('has no WCAG A/AA violations', async () => {
+    const { container } = render(<Checkbox aria-label="Lembrar-me" />)
+
+    await expectNoA11yViolations(container)
   })
 })

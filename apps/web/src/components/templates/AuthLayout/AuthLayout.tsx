@@ -13,19 +13,30 @@ type AuthLayoutProps = {
 /** Shared layout for the authentication pages (login, cadastro). */
 export function AuthLayout({ bannerSrc, bannerAlt, title, subtitle, children, footer }: AuthLayoutProps) {
   return (
-    <main className="flex min-h-screen items-center justify-center p-4 md:p-8">
-      <div className="flex w-full max-w-[1000px] gap-16 rounded-4xl bg-surface px-6 py-10 md:px-20 md:py-14">
+    <main className="relative flex min-h-screen items-center justify-center p-4 md:p-8">
+      {/*
+        Decorative Code Connect symbols (opacity is baked into the SVG). Only this
+        wrapper clips, so overflowing page content still scrolls instead of being cut.
+      */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
+        <img src="/symbol.svg" alt="" className="absolute -top-2 left-[7%] w-48 md:w-[407px]" />
+        <img src="/symbol.svg" alt="" className="absolute right-[7%] bottom-0 w-48 md:w-[407px]" />
+      </div>
+
+      <div className="relative flex w-full max-w-[996px] flex-col gap-8 rounded-4xl border border-grafite bg-cinza-escuro px-6 py-6 sm:px-16 sm:py-10 lg:flex-row lg:justify-between lg:gap-16 lg:px-[78px] lg:py-14">
         <img
           src={bannerSrc}
           alt={bannerAlt}
-          className="hidden w-[407px] shrink-0 self-start object-cover lg:block"
+          className="aspect-[5/6] w-full object-cover object-bottom sm:aspect-[7/6] lg:aspect-auto lg:w-[407px] lg:shrink-0 lg:self-start"
         />
-        <div className="flex w-full flex-col gap-10">
-          <header className="flex flex-col gap-6">
-            <Heading level={1}>{title}</Heading>
-            <p className="text-2xl text-text">{subtitle}</p>
-          </header>
-          {children}
+        <div className="flex w-full flex-col gap-6 lg:max-w-[346px]">
+          <div className="flex flex-col gap-8">
+            <header className="flex flex-col gap-6">
+              <Heading level={1}>{title}</Heading>
+              <p className="text-2xl text-offwhite">{subtitle}</p>
+            </header>
+            {children}
+          </div>
           {footer}
         </div>
       </div>
