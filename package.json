@@ -11,6 +11,6 @@
     "build:web": "pnpm --filter web build",
     "build:api": "pnpm --filter api build",
     "lint": "pnpm -r run lint",
-    "test": "pnpm --filter api test"
+    "test": "pnpm -r run test"
   }
 }
