@@ -28,7 +28,7 @@ export function AuthLayout({ bannerSrc, bannerAlt, title, subtitle, children, fo
         className="pointer-events-none absolute right-[7%] bottom-0 w-48 select-none md:w-[407px]"
       />
 
-      <div className="relative flex w-full max-w-[996px] flex-col gap-8 rounded-4xl border border-page bg-surface px-6 py-6 sm:px-16 sm:py-10 lg:flex-row lg:justify-between lg:gap-16 lg:px-[78px] lg:py-14">
+      <div className="relative flex w-full max-w-[996px] flex-col gap-8 rounded-4xl border border-grafite bg-cinza-escuro px-6 py-6 sm:px-16 sm:py-10 lg:flex-row lg:justify-between lg:gap-16 lg:px-[78px] lg:py-14">
         <img
           src={bannerSrc}
           alt={bannerAlt}
@@ -38,7 +38,7 @@ export function AuthLayout({ bannerSrc, bannerAlt, title, subtitle, children, fo
           <div className="flex flex-col gap-8">
             <header className="flex flex-col gap-6">
               <Heading level={1}>{title}</Heading>
-              <p className="text-subtitle text-text">{subtitle}</p>
+              <p className="text-2xl text-offwhite">{subtitle}</p>
             </header>
             {children}
           </div>

@@ -11,15 +11,15 @@ type AuthPromptProps = {
 }
 
 const layouts = {
-  stacked: { wrapper: 'flex flex-col items-center gap-2', question: 'text-body-sm' },
-  inline: { wrapper: 'flex flex-col items-start gap-2 sm:flex-row sm:items-center', question: 'text-body' },
+  stacked: { wrapper: 'flex flex-col items-center gap-2', question: 'text-base' },
+  inline: { wrapper: 'flex flex-col items-start gap-2 sm:flex-row sm:items-center', question: 'text-lg' },
 } as const
 
 export function AuthPrompt({ question, linkText, to, icon, layout = 'stacked' }: AuthPromptProps) {
   const styles = layouts[layout]
   return (
     <div className={styles.wrapper}>
-      <p className={`${styles.question} text-text`}>{question}</p>
+      <p className={`${styles.question} text-offwhite`}>{question}</p>
       <TextLink to={to} variant="primary" className="inline-flex items-center gap-3">
         {linkText}
         {icon}

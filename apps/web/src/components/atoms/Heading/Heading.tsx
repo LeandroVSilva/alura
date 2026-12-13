@@ -5,11 +5,11 @@ type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 }
 
 const styles = {
-  1: 'text-title font-semibold',
+  1: 'text-3xl font-semibold',
   2: 'text-2xl font-semibold',
 } as const
 
 export function Heading({ level = 1, className = '', ...props }: HeadingProps) {
   const Tag = level === 1 ? 'h1' : 'h2'
-  return <Tag className={`text-text ${styles[level]} ${className}`} {...props} />
+  return <Tag className={`text-offwhite ${styles[level]} ${className}`} {...props} />
 }
