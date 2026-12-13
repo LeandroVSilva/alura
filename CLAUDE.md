@@ -39,6 +39,21 @@ pnpm api test -t "should return"
 
 - **Atomic Design.** Components live in `src/components/{atoms,molecules,organisms,templates}`, and pages in `src/pages`. A level may only compose levels below it: atoms use no other components, molecules use atoms, and so on. Each component gets its own folder: `Button/Button.tsx`, `Button/Button.test.tsx` and `Button/index.ts`, which re-exports the component. `src/components/atoms/Button` is the reference example.
 - **Tailwind CSS v4** via `@tailwindcss/vite`. The only stylesheet is `src/index.css` (`@import "tailwindcss";`). Style with utility classes in JSX, not with new CSS files or CSS modules.
+- **Colors come from the project palette, never from hex values.** The palette from the Figma style guide ("Guia de Estilos") extends Tailwind's theme in the `@theme` block of `src/index.css`, and its tokens keep the Figma names: `verde-destaque` #81FE88, `verde-pastel` #BFFFC3, `verde-petroleo` #132E35, `grafite` #00090E, `cinza-escuro` #171D1F, `cinza` #3E3E3F, `cinza-medio` #888888, `cinza-claro` #BCBCBC and `offwhite` #E1E1E1 (for the Figma "Branco" #FFFFFF, use Tailwind's `white`). Use them as `bg-grafite` or `text-verde-destaque`. Don't write arbitrary color classes such as `text-[#e1e1e1]`. A new Figma color goes into `@theme` first, under its Figma name.
+- **Font sizes use Tailwind's default scale.** Map each Figma text style to the closest default step, and don't define custom `--text-*` tokens or arbitrary sizes such as `text-[15px]`. The current mapping is:
+
+  | Figma style | Size | Class |
+  |---|---|---|
+  | Heading | 44px | `text-5xl` (48px) |
+  | Heading Small | 37px | `text-4xl` (36px) |
+  | Subtitle Large | 31px | `text-3xl` (30px) |
+  | Subtitle | 26px | `text-2xl` (24px) |
+  | Paragraph Large | 22px | `text-2xl` (24px) |
+  | Paragraph | 18px | `text-lg` (18px) |
+  | Paragraph Small | 15px | `text-base` (16px) |
+  | Label | 12.5px | `text-xs` (12px) |
+
+  When a size sits exactly between two steps, pick the larger one: it is proportionally closer, and form fields at 16px avoid the iOS auto-zoom.
 - **Every component needs a test** covering its essential use: what it renders and its main interaction. 100% coverage is not a goal. Tests use Vitest + jsdom + Testing Library: `@testing-library/jest-dom` matchers are loaded in `src/test/setup.ts`, and Vitest globals (`describe`/`it`/`vi`) are on. Query by role/label (`getByRole`), and use `userEvent` for interactions.
 
 ## Back-end rules (`apps/api`)
