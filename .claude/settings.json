@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(node -e \"const r=require\\('react-router'\\);console.log\\(['createBrowserRouter','createMemoryRouter','RouterProvider','Navigate','Link','MemoryRouter'].map\\(k=>k+':'+typeof r[k]\\).join\\(' '\\)\\)\")"
-    ]
-  }
-}
