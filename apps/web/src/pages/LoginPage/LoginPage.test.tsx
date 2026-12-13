@@ -13,6 +13,12 @@ describe('LoginPage', () => {
     expect(screen.getByRole('link', { name: 'Crie seu cadastro!' })).toHaveAttribute('href', '/cadastro')
   })
 
+  it('describes the page for search engines', () => {
+    renderWithRouter(<LoginPage />)
+
+    expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', expect.stringContaining('Code Connect'))
+  })
+
   it('does not log personal data on submit', async () => {
     const info = vi.spyOn(console, 'info').mockImplementation(() => {})
     renderWithRouter(<LoginPage />)

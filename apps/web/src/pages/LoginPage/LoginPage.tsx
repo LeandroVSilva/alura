@@ -19,9 +19,15 @@ export function LoginPage() {
   return (
     <>
       <title>Login | Code Connect</title>
+      <meta
+        name="description"
+        content="Entre na Code Connect, a comunidade para pessoas desenvolvedoras compartilharem projetos e trocarem conhecimento."
+      />
       <AuthLayout
-        bannerSrc="/banner-login.png"
+        bannerSrc="/banner-login.webp"
         bannerAlt="Pessoa desenvolvedora sorrindo em frente ao computador"
+        bannerWidth={407}
+        bannerHeight={636}
         title="Login"
         subtitle="Boas-vindas! Faça seu login."
         footer={
