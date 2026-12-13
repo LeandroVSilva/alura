@@ -15,9 +15,9 @@ type SocialLoginProps = {
 
 export function SocialLogin({ onProviderClick, title = 'ou entre com outras contas' }: SocialLoginProps) {
   return (
-    <section aria-label={title} className="flex flex-col gap-4">
+    <section aria-label={title} className="flex flex-col gap-2">
       <TextDivider>{title}</TextDivider>
-      <div className="flex justify-center gap-8">
+      <div className="flex justify-center gap-6">
         {providers.map((provider) => (
           <SocialLoginButton
             key={provider.id}

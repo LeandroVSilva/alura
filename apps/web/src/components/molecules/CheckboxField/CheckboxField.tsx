@@ -7,7 +7,7 @@ type CheckboxFieldProps = ComponentProps<typeof Checkbox> & {
 
 export function CheckboxField({ label, className = '', ...checkboxProps }: CheckboxFieldProps) {
   return (
-    <label className={`inline-flex cursor-pointer items-center gap-3 text-lg text-muted ${className}`}>
+    <label className={`inline-flex cursor-pointer items-center gap-2 text-body-sm text-input ${className}`}>
       <Checkbox {...checkboxProps} />
       {label}
     </label>

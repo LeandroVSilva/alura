@@ -56,7 +56,7 @@ export function LoginForm({ onSubmit, forgotPasswordPath = '/esqueci-a-senha' }:
         />
         <TextLink to={forgotPasswordPath}>Esqueci a senha</TextLink>
       </div>
-      <Button type="submit" fullWidth icon={<Icon name="arrow-right" />} className="mt-6">
+      <Button type="submit" fullWidth icon={<Icon name="arrow-right" />} className="mt-4">
         Login
       </Button>
     </form>

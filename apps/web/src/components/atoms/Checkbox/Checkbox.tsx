@@ -7,7 +7,7 @@ export function Checkbox({ className = '', ...props }: CheckboxProps) {
     <span className={`relative inline-flex size-6 shrink-0 ${className}`}>
       <input
         type="checkbox"
-        className="peer size-6 cursor-pointer appearance-none rounded border-2 border-muted bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="peer size-6 cursor-pointer appearance-none rounded border-2 border-input bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         {...props}
       />
       <svg

@@ -5,8 +5,8 @@ type TextLinkProps = LinkProps & {
 }
 
 const variants = {
-  underline: 'text-lg text-text underline underline-offset-4 hover:text-primary',
-  primary: 'text-xl text-primary hover:underline underline-offset-4',
+  underline: 'text-body-sm text-text underline underline-offset-4 hover:text-primary',
+  primary: 'text-body text-primary hover:underline underline-offset-4',
 } as const
 
 export function TextLink({ variant = 'underline', className = '', ...props }: TextLinkProps) {

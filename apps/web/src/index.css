@@ -10,6 +10,18 @@
   --color-text: #e1e1e1;
   --color-muted: #bcbcbc;
   --color-dark: #132e35;
+
+  /* Type scale from the Figma style guide (all Prompt, line-height 1.5) */
+  --text-title: 31px;
+  --text-title--line-height: 1.5;
+  --text-subtitle: 22px;
+  --text-subtitle--line-height: 1.5;
+  --text-body: 18px;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 1.5;
+  --text-label: 12.5px;
+  --text-label--line-height: 1.5;
 }
 
 body {

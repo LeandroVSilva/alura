@@ -5,7 +5,7 @@ type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 }
 
 const styles = {
-  1: 'text-4xl font-semibold',
+  1: 'text-title font-semibold',
   2: 'text-2xl font-semibold',
 } as const
 
