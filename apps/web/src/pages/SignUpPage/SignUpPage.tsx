@@ -1,14 +1,41 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import { Icon } from '../../components/atoms/Icon'
 import { AuthPrompt } from '../../components/molecules/AuthPrompt'
 import { SignUpForm, type SignUpFormData } from '../../components/organisms/SignUpForm'
 import { SocialLogin, type SocialProvider } from '../../components/organisms/SocialLogin'
 import { AuthLayout } from '../../components/templates/AuthLayout'
+import { signIn, signUp } from '../../services/auth'
+import { getErrorMessage } from '../../services/errors'
 
 export function SignUpPage() {
-  // TODO: integrar com a API de cadastro
-  // Logs no personal data (name, email, password) until the API exists.
-  function handleSignUp(data: SignUpFormData) {
-    console.info('sign up', { remember: data.remember })
+  const navigate = useNavigate()
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string>()
+
+  async function handleSignUp({ name, email, password, remember }: SignUpFormData) {
+    setSubmitting(true)
+    setError(undefined)
+    try {
+      await signUp({ name, email, password })
+    } catch (err) {
+      setError(
+        getErrorMessage(err, {
+          400: 'Confira os dados: informe nome, um email válido e uma senha com pelo menos 8 caracteres.',
+          409: 'Este email já está cadastrado. Faça login ou use outro email.',
+        }),
+      )
+      setSubmitting(false)
+      return
+    }
+
+    // The account exists now: sign in right away so the user lands logged in.
+    try {
+      await signIn({ email, password }, remember)
+      navigate('/', { replace: true })
+    } catch {
+      navigate('/login', { replace: true })
+    }
   }
 
   // TODO: integrar com o OAuth do provedor
@@ -40,7 +67,7 @@ export function SignUpPage() {
           />
         }
       >
-        <SignUpForm onSubmit={handleSignUp} />
+        <SignUpForm onSubmit={handleSignUp} submitting={submitting} error={error} />
         <SocialLogin onProviderClick={handleSocialLogin} />
       </AuthLayout>
     </>

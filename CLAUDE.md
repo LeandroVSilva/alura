@@ -35,6 +35,22 @@ pnpm api test src/app.controller.spec.ts
 pnpm api test -t "should return"
 ```
 
+## Database (`apps/api`)
+
+PostgreSQL 17 runs from the root `docker-compose.yml`, with the data in the named volume `postgres-data`: it survives `docker compose down`, and only `docker compose down -v` deletes it. The API talks to it through **Drizzle ORM** (`@nestjs/drizzle`, `pg` driver). The schema is `apps/api/src/database/schema.ts`, and the migrations are SQL files committed in `apps/api/drizzle/`.
+
+```sh
+pnpm db:up                  # start Postgres and wait until it's healthy
+pnpm db:down                # stop it (keeps the data)
+pnpm api db:migrate         # apply pending migrations to the dev database
+pnpm api db:generate --name <change>   # after editing schema.ts: write a new migration
+pnpm api db:studio          # browse the data
+```
+
+- `DATABASE_URL` sets the connection. Outside production it defaults to the Compose database (`codeconnect` / `codeconnect` on `localhost:5432`), and production refuses to start without it.
+- Migrations are a separate step, never run at app startup.
+- Unit tests don't touch the database: they use `InMemoryUsersRepository` (`src/users/testing/`). The **e2e tests need `pnpm db:up`**: they run against the `codeconnect_test` database (created by `docker/postgres/init/` when the volume is first initialized), apply the migrations in their global setup, and truncate the tables before each test.
+
 ## Front-end rules (`apps/web`)
 
 - **Atomic Design.** Components live in `src/components/{atoms,molecules,organisms,templates}`, and pages in `src/pages`. A level may only compose levels below it: atoms use no other components, molecules use atoms, and so on. Each component gets its own folder: `Button/Button.tsx`, `Button/Button.test.tsx` and `Button/index.ts`, which re-exports the component. `src/components/atoms/Button` is the reference example.

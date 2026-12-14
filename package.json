@@ -12,6 +12,8 @@
     "build:api": "pnpm --filter api build",
     "lint": "pnpm -r run lint",
     "test": "pnpm -r run test",
-    "test:a11y": "pnpm --filter web test:a11y"
+    "test:a11y": "pnpm --filter web test:a11y",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down"
   }
 }

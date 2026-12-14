@@ -14,25 +14,36 @@ export type LoginFormData = {
 type LoginFormProps = {
   onSubmit: (data: LoginFormData) => void
   forgotPasswordPath?: string
+  /** Disables the submit button while the request is in flight. */
+  submitting?: boolean
+  /** Message shown when the last submission failed. */
+  error?: string
 }
 
-export function LoginForm({ onSubmit, forgotPasswordPath = '/esqueci-a-senha' }: LoginFormProps) {
+export function LoginForm({
+  onSubmit,
+  forgotPasswordPath = '/esqueci-a-senha',
+  submitting = false,
+  error,
+}: LoginFormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(false)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submitting) return
     onSubmit({ email, password, remember })
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" aria-busy={submitting}>
       <FormField
-        label="Email ou usuário"
+        label="Email"
+        type="email"
         name="email"
         autoComplete="username"
-        placeholder="usuario123"
+        placeholder="Digite seu email"
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
@@ -56,8 +67,13 @@ export function LoginForm({ onSubmit, forgotPasswordPath = '/esqueci-a-senha' }:
         />
         <TextLink to={forgotPasswordPath}>Esqueci a senha</TextLink>
       </div>
-      <Button type="submit" fullWidth icon={<Icon name="arrow-right" />} className="mt-4">
-        Login
+      {error && (
+        <p role="alert" className="text-base text-offwhite">
+          {error}
+        </p>
+      )}
+      <Button type="submit" fullWidth icon={<Icon name="arrow-right" />} className="mt-4" disabled={submitting}>
+        {submitting ? 'Entrando…' : 'Login'}
       </Button>
     </form>
   )

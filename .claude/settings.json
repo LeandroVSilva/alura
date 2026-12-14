@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const r=require\\('react-router'\\);console.log\\(['createBrowserRouter','createMemoryRouter','RouterProvider','Navigate','Link','MemoryRouter'].map\\(k=>k+':'+typeof r[k]\\).join\\(' '\\)\\)\")",
+      "Bash(git -C c:/projetos/alura/code-connect remote -v)",
+      "mcp__github-pessoal__list_pull_requests",
+      "Bash(git fetch *)",
+      "Bash(git diff *)",
+      "mcp__github-pessoal__create_pull_request",
+      "Bash(pnpm web *)",
+      "Bash(pnpm build:web)",
+      "Bash(git rm *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "mcp__github-pessoal__merge_pull_request",
+      "Bash(pnpm -v)",
+      "Bash(pnpm exec *)",
+      "Bash(node \"C:/Users/leandro/AppData/Local/Temp/claude/s/813246574736/scratchpad/add-a11y.mjs\")",
+      "Bash(pnpm test *)",
+      "Bash(grep -vE '^\\\\s*$')",
+      "Bash(pnpm test:a11y)",
+      "Bash(grep -vE '^\\\\s*$|^\\\\s+at |^\\\\s+\\\\d+ \\\\||^\\\\s+>|^\\\\s+\\\\||Call log|waiting for|attachment|test-results|─|Usage:|npx playwright show')",
+      "Bash(pnpm test:a11y --reporter=line)",
+      "Bash(pnpm lint *)"
+    ]
+  }
+}

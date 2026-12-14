@@ -1,2 +1,8 @@
 packages:
   - "apps/*"
+
+allowBuilds:
+  # drizzle-kit bundles the schema with esbuild; its postinstall checks the binary.
+  esbuild: true
+  # Install-time telemetry only.
+  "@scarf/scarf": false

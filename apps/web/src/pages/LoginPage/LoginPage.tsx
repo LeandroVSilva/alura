@@ -1,14 +1,33 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import { Icon } from '../../components/atoms/Icon'
 import { AuthPrompt } from '../../components/molecules/AuthPrompt'
 import { LoginForm, type LoginFormData } from '../../components/organisms/LoginForm'
 import { SocialLogin, type SocialProvider } from '../../components/organisms/SocialLogin'
 import { AuthLayout } from '../../components/templates/AuthLayout'
+import { signIn } from '../../services/auth'
+import { getErrorMessage } from '../../services/errors'
 
 export function LoginPage() {
-  // TODO: integrar com a API de autenticação
-  // Logs no personal data (email, password) until the API exists.
-  function handleLogin(data: LoginFormData) {
-    console.info('login', { remember: data.remember })
+  const navigate = useNavigate()
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string>()
+
+  async function handleLogin({ email, password, remember }: LoginFormData) {
+    setSubmitting(true)
+    setError(undefined)
+    try {
+      await signIn({ email, password }, remember)
+      navigate('/', { replace: true })
+    } catch (err) {
+      setError(
+        getErrorMessage(err, {
+          400: 'Informe um email válido e a senha.',
+          401: 'Email ou senha inválidos.',
+        }),
+      )
+      setSubmitting(false)
+    }
   }
 
   // TODO: integrar com o OAuth do provedor
@@ -39,7 +58,7 @@ export function LoginPage() {
           />
         }
       >
-        <LoginForm onSubmit={handleLogin} />
+        <LoginForm onSubmit={handleLogin} submitting={submitting} error={error} />
         <SocialLogin onProviderClick={handleSocialLogin} />
       </AuthLayout>
     </>

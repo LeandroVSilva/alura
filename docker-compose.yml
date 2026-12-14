@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: code-connect-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codeconnect
+      POSTGRES_PASSWORD: codeconnect
+      POSTGRES_DB: codeconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume: the data survives `docker compose down` and restarts.
+      # Only `docker compose down -v` deletes it.
+      - postgres-data:/var/lib/postgresql/data
+      # Scripts run once, when the volume is first initialized.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codeconnect -d codeconnect"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
